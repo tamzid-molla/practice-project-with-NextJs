@@ -1,9 +1,9 @@
-import Image from "next/image";
+import Banner from "./components/Banner";
 
 export default function Home() {
   return (
-    <div>
-      <h1>Hello world</h1>
+    <div className="w-11/12 mx-auto">
+      <Banner></Banner>
     </div>
   );
 }
