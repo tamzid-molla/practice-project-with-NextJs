@@ -11,9 +11,37 @@ export default function AddProduct() {
     const name = e.target.name.value;
     const email = e.target.email.value;
     const item = e.target.item.value;
-    const image = e.target.image.value;
     const itemDescription = e.target.itemDescription.value;
-    console.log({name,email,item,itemDescription,image});
+    const file = e.target.image.files?.[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch('/api/auth/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+
+    if (res.ok) {
+      const productData = {
+      name,
+      email,
+      item,
+      itemDescription,
+      image:data?.url
+      }
+
+      const res = await fetch("/api/product", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(productData),
+      });
+
+    const result = await res.json();
+    if (res.ok) {
+      e.target.reset();
+    } else {
+      alert( result.error);
+    }
+     
+    }
   }
 
   return (
