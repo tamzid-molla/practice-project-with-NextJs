@@ -1,7 +1,11 @@
+"use client"
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FaFacebook, FaGithub, FaLinkedin } from "react-icons/fa";
 
 const Footer = () => {
+  const path = usePathname()
+  if(path ==="/dashboard" || path ==="/dashboard/add-product") return
   return (
     <footer className="bg-gray-900 text-white mt-28 py-12">
       <div className="w-11/12 mx-auto px-4">
